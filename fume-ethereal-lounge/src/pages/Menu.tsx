@@ -673,13 +673,13 @@ export const UnifiedMenu = ({ defaultTab }: { defaultTab?: "drinks" | "food" }) 
               )}
             </div>
 
-            {/* Sub-Category Filter Pills */}
-            <div className="flex items-center gap-2 overflow-x-auto py-3 px-1 no-scrollbar justify-start sm:justify-center">
+            {/* Sub-Category Filter Pills with Edge-to-Edge Touch Swipe */}
+            <div className="flex items-center gap-2 overflow-x-auto py-2.5 px-4 -mx-4 sm:mx-0 sm:px-1 no-scrollbar justify-start sm:justify-center touch-pan-x">
               {subCategories.map((sub) => (
                 <button
                   key={sub}
                   onClick={() => setSelectedSubCategory(sub)}
-                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all border ${
+                  className={`px-3.5 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all border shrink-0 ${
                     selectedSubCategory === sub
                       ? "bg-amber-400/20 border-amber-400/60 text-amber-300 shadow-[0_0_15px_rgba(234,179,8,0.15)]"
                       : "bg-neutral-900/60 border-white/5 text-neutral-400 hover:border-white/20 hover:text-neutral-200"
@@ -764,11 +764,11 @@ export const UnifiedMenu = ({ defaultTab }: { defaultTab?: "drinks" | "food" }) 
                       </div>
 
                       {/* Item Name & Price */}
-                      <div className="flex items-start justify-between gap-3 mb-2">
-                        <h3 className="font-playfair text-lg font-bold text-neutral-100 group-hover:text-amber-200 transition-colors">
+                      <div className="flex items-start justify-between gap-2.5 mb-2">
+                        <h3 className="font-playfair text-base sm:text-lg font-bold text-neutral-100 group-hover:text-amber-200 transition-colors leading-snug">
                           {item.name}
                         </h3>
-                        <span className="text-base font-bold text-primary whitespace-nowrap font-mono">
+                        <span className="text-sm sm:text-base font-bold text-primary whitespace-nowrap font-mono pl-1">
                           {item.price}
                         </span>
                       </div>
@@ -870,9 +870,9 @@ export const UnifiedMenu = ({ defaultTab }: { defaultTab?: "drinks" | "food" }) 
           QR CODE DIALOG MODAL (For Table Placements & Guest Mobile Scanning)
       ===================================================================== */}
       <Dialog open={isQrModalOpen} onOpenChange={setIsQrModalOpen}>
-        <DialogContent className="sm:max-w-md bg-neutral-950 border border-amber-500/30 text-foreground backdrop-blur-2xl">
+        <DialogContent className="w-[92vw] max-w-md max-h-[88vh] overflow-y-auto bg-neutral-950 border border-amber-500/30 text-foreground backdrop-blur-2xl p-5 sm:p-6">
           <DialogHeader>
-            <DialogTitle className="font-playfair text-2xl text-center bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
+            <DialogTitle className="font-playfair text-xl sm:text-2xl text-center bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
               Fume Lounge Digital Menu QR
             </DialogTitle>
             <DialogDescription className="text-center text-neutral-400 text-xs">
@@ -880,14 +880,14 @@ export const UnifiedMenu = ({ defaultTab }: { defaultTab?: "drinks" | "food" }) 
             </DialogDescription>
           </DialogHeader>
 
-          <div className="flex flex-col items-center justify-center py-6">
-            <div className="p-4 rounded-2xl bg-black border-2 border-amber-400/50 shadow-[0_0_35px_rgba(234,179,8,0.25)] flex flex-col items-center">
+          <div className="flex flex-col items-center justify-center py-4 sm:py-6">
+            <div className="p-3 sm:p-4 rounded-2xl bg-black border-2 border-amber-400/50 shadow-[0_0_35px_rgba(234,179,8,0.25)] flex flex-col items-center">
               <img
                 src={qrCodeUrl}
                 alt="Fume Lounge Menu QR Code"
-                className="w-56 h-56 rounded-lg object-contain"
+                className="w-44 h-44 sm:w-56 sm:h-56 rounded-lg object-contain"
               />
-              <span className="mt-3 font-playfair text-xs tracking-widest uppercase font-bold text-amber-300">
+              <span className="mt-3 font-playfair text-[11px] sm:text-xs tracking-widest uppercase font-bold text-amber-300">
                 ✦ SCAN FOR DIGITAL MENU ✦
               </span>
             </div>

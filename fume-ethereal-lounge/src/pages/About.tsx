@@ -8,17 +8,17 @@ const About = () => {
     <PublicTheme className="min-h-screen">
       <Navigation />
       
-      <main className="pt-32 pb-24 px-4">
+      <main className="pt-24 sm:pt-32 pb-16 sm:pb-24 px-4">
         <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-16 animate-fade-in">
-            <h1 className="font-playfair text-5xl md:text-6xl font-bold mb-6 bg-gradient-gold bg-clip-text text-transparent">
+          <div className="text-center mb-10 sm:mb-16 animate-fade-in">
+            <h1 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold mb-3 sm:mb-6 bg-gradient-gold bg-clip-text text-transparent">
               FUME
             </h1>
-            <p className="text-xl text-muted-foreground">Where Elements Collide</p>
+            <p className="text-lg sm:text-xl text-muted-foreground">Where Elements Collide</p>
           </div>
 
-          <Card className="bg-card border-border p-8 md:p-12 mb-12">
-            <h2 className="font-playfair text-3xl font-bold mb-8 text-center">Creating A Story</h2>
+          <Card className="bg-card border-border p-5 sm:p-8 md:p-12 mb-8 sm:mb-12">
+            <h2 className="font-playfair text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 text-center">Creating A Story</h2>
             
             <div className="space-y-6 text-foreground/80 text-lg leading-relaxed">
               <p>

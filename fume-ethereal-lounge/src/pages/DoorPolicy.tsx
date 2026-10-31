@@ -10,27 +10,27 @@ const DoorPolicy = () => {
     <PublicTheme className="min-h-screen">
       <Navigation />
       
-      <main className="pt-32 pb-24 px-4">
+      <main className="pt-24 sm:pt-32 pb-16 sm:pb-24 px-4">
         <div className="container mx-auto max-w-4xl">
-          <div className="text-center mb-12 animate-fade-in">
-            <h1 className="font-playfair text-5xl md:text-6xl font-bold mb-6 bg-gradient-gold bg-clip-text text-transparent">
+          <div className="text-center mb-8 sm:mb-12 animate-fade-in">
+            <h1 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold mb-3 sm:mb-6 bg-gradient-gold bg-clip-text text-transparent">
               Door Policy
             </h1>
-            <p className="text-lg text-muted-foreground">
+            <p className="text-base sm:text-lg text-muted-foreground">
               Please review our policies before your visit
             </p>
           </div>
 
-          <Alert className="mb-8 bg-card border-primary">
-            <AlertCircle className="h-5 w-5 text-primary" />
-            <AlertTitle className="text-lg">Important Notice</AlertTitle>
-            <AlertDescription>
+          <Alert className="mb-6 sm:mb-8 bg-card border-primary p-4 sm:p-5">
+            <AlertCircle className="h-5 w-5 text-primary shrink-0" />
+            <AlertTitle className="text-base sm:text-lg">Important Notice</AlertTitle>
+            <AlertDescription className="text-xs sm:text-sm">
               Any person attending Fume Bar & Lounge must ensure they are appropriately dressed for the occasion. Entry is always subject to the door's discretion.
             </AlertDescription>
           </Alert>
 
-          <Card className="bg-card border-border p-8 md:p-12 mb-8">
-            <h2 className="font-playfair text-3xl font-bold mb-6 text-center">
+          <Card className="bg-card border-border p-5 sm:p-8 md:p-12 mb-6 sm:mb-8">
+            <h2 className="font-playfair text-2xl sm:text-3xl font-bold mb-4 sm:mb-6 text-center">
               Bar Hours (6PM to 10PM)
             </h2>
             <p className="text-foreground/80 text-center mb-4">
@@ -48,22 +48,22 @@ const DoorPolicy = () => {
             </ul>
           </Card>
 
-          <div className="grid md:grid-cols-2 gap-8 mb-8">
-            <Card className="bg-card border-border p-8">
-              <h3 className="font-playfair text-2xl font-bold mb-6 text-secondary text-center">
+          <div className="grid md:grid-cols-2 gap-6 sm:gap-8 mb-6 sm:mb-8">
+            <Card className="bg-card border-border p-5 sm:p-8">
+              <h3 className="font-playfair text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-secondary text-center">
                 Ladies - After Hours
               </h3>
-              <p className="text-foreground/80 mb-4 text-center font-semibold">
+              <p className="text-foreground/80 mb-3 sm:mb-4 text-center font-semibold text-sm sm:text-base">
                 Dress to Impress!
               </p>
-              <p className="text-muted-foreground mb-6">
+              <p className="text-muted-foreground mb-5 sm:mb-6 text-xs sm:text-sm">
                 Elegant and classy is the requirement, but leave something to the imagination.
               </p>
               
               <div className="space-y-3">
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Not Allowed:</h4>
-                  <ul className="space-y-1 text-muted-foreground text-sm">
+                  <h4 className="font-semibold text-foreground mb-2 text-sm">Not Allowed:</h4>
+                  <ul className="space-y-1 text-muted-foreground text-xs sm:text-sm">
                     <li>• Over-revealing outfits</li>
                     <li>• Trainers or casual sneakers</li>
                     <li>• Sweatpants or sweatshirts</li>
@@ -74,21 +74,21 @@ const DoorPolicy = () => {
               </div>
             </Card>
 
-            <Card className="bg-card border-border p-8">
-              <h3 className="font-playfair text-2xl font-bold mb-6 text-accent text-center">
+            <Card className="bg-card border-border p-5 sm:p-8">
+              <h3 className="font-playfair text-xl sm:text-2xl font-bold mb-4 sm:mb-6 text-accent text-center">
                 Gents - After Hours
               </h3>
-              <p className="text-foreground/80 mb-4 text-center font-semibold">
+              <p className="text-foreground/80 mb-3 sm:mb-4 text-center font-semibold text-sm sm:text-base">
                 Make an Effort!
               </p>
-              <p className="text-muted-foreground mb-6">
+              <p className="text-muted-foreground mb-5 sm:mb-6 text-xs sm:text-sm">
                 Smart, stylish, and unique is what's expected.
               </p>
               
               <div className="space-y-3">
                 <div>
-                  <h4 className="font-semibold text-foreground mb-2">Guidelines:</h4>
-                  <ul className="space-y-1 text-muted-foreground text-sm">
+                  <h4 className="font-semibold text-foreground mb-2 text-sm">Guidelines:</h4>
+                  <ul className="space-y-1 text-muted-foreground text-xs sm:text-sm">
                     <li>• Designer hoodies may be accepted at door's discretion</li>
                     <li>• No hoodies up inside the venue</li>
                     <li>• No casual/sportswear branded trainers</li>
@@ -100,7 +100,7 @@ const DoorPolicy = () => {
             </Card>
           </div>
 
-          <Card className="bg-card border-border p-8 md:p-12 mb-8">
+          <Card className="bg-card border-border p-5 sm:p-8 md:p-12 mb-6 sm:mb-8">
             <h3 className="font-playfair text-2xl font-bold mb-4 text-center">
               After Hours Policy (10PM – Late)
             </h3>

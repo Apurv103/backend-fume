@@ -153,10 +153,10 @@ const GuestList = () => {
       <EtherealSmokeCanvas className="opacity-60" />
 
       {/* Subtle Ambient Radial Backlight */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-amber-500/10 blur-[150px] pointer-events-none rounded-full" />
-      <div className="absolute top-2/3 right-1/4 w-[500px] h-[300px] bg-purple-600/10 blur-[140px] pointer-events-none rounded-full" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[90vw] max-w-[700px] h-[350px] bg-amber-500/10 blur-[150px] pointer-events-none rounded-full" />
+      <div className="absolute top-2/3 right-1/4 w-[80vw] max-w-[500px] h-[300px] bg-purple-600/10 blur-[140px] pointer-events-none rounded-full" />
 
-      <main className="pt-32 md:pt-40 pb-28 px-4 sm:px-6 relative z-10">
+      <main className="pt-24 sm:pt-32 md:pt-40 pb-20 sm:pb-28 px-4 sm:px-6 relative z-10">
         <div className="container mx-auto max-w-3xl">
           {/* =================================================================
               PAGE HEADER with Animated Glow Badges
@@ -165,21 +165,21 @@ const GuestList = () => {
             initial={{ opacity: 0, y: 25 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="text-center mb-14"
+            className="text-center mb-10 sm:mb-14"
           >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md mb-5 shadow-[0_0_20px_rgba(234,179,8,0.2)]">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md mb-4 sm:mb-5 shadow-[0_0_20px_rgba(234,179,8,0.2)]">
               <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
-              <span className="text-xs uppercase tracking-[0.25em] font-semibold text-primary">
+              <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-primary">
                 VIP Concierge Service
               </span>
               <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
             </div>
 
-            <h1 className="font-playfair text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent mb-5 drop-shadow-[0_4px_30px_rgba(234,179,8,0.25)]">
+            <h1 className="font-playfair text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent mb-4 sm:mb-5 drop-shadow-[0_4px_30px_rgba(234,179,8,0.25)]">
               Guest List
             </h1>
 
-            <p className="text-base sm:text-lg text-neutral-300 max-w-xl mx-auto font-light leading-relaxed">
+            <p className="text-sm sm:text-lg text-neutral-300 max-w-xl mx-auto font-light leading-relaxed px-2">
               Request priority table seating for an extraordinary night of elevated mixology and supernatural ambience.
             </p>
           </motion.div>
@@ -187,18 +187,18 @@ const GuestList = () => {
           {/* =================================================================
               RESERVATION FORM (Wrapped in Interactive SpotlightCard)
           ================================================================= */}
-          <ScrollScale scaleFrom={0.9} scaleTo={1} opacityFrom={0.4} yOffset={40}>
+          <ScrollScale scaleFrom={0.92} scaleTo={1} opacityFrom={0.4} yOffset={30}>
             <SpotlightCard
-              className="p-8 sm:p-12 mb-10 border-white/10 shadow-2xl relative"
+              className="p-5 sm:p-8 md:p-12 mb-10 border-white/10 shadow-2xl relative"
               spotlightColor="rgba(234, 179, 8, 0.16)"
             >
-              <div className="flex items-center justify-between border-b border-white/10 pb-6 mb-8">
+              <div className="flex items-center justify-between border-b border-white/10 pb-5 sm:pb-6 mb-6 sm:mb-8">
                 <div>
-                  <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-neutral-100 flex items-center gap-2">
+                  <h2 className="font-playfair text-xl sm:text-3xl font-bold text-neutral-100 flex items-center gap-2">
                     Table Reservation
                   </h2>
                   <p className="text-xs sm:text-sm text-neutral-400 mt-1 font-light">
-                    Groups of 3 or more guests • Bottle service & hookah available
+                    Groups of 3 or more guests • Bottle service & culinary dining
                   </p>
                 </div>
                 <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 items-center justify-center text-primary shadow-[0_0_15px_rgba(234,179,8,0.2)]">

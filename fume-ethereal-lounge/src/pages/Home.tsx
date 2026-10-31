@@ -28,15 +28,15 @@ const Home = () => {
   const heroOpacity = useTransform(scrollY, [0, 500], [1, 0.15]);
 
   return (
-    <PublicTheme className="min-h-screen bg-neutral-950 text-foreground selection:bg-primary/30 selection:text-primary snap-y snap-proximity scroll-smooth">
+    <PublicTheme className="min-h-screen bg-neutral-950 text-foreground selection:bg-primary/30 selection:text-primary md:snap-y md:snap-proximity scroll-smooth overflow-x-hidden w-full max-w-full">
       <Navigation />
 
       {/* =========================================================================
-          1. HERO SECTION (Snap Slide with Parallax Background & Smoke Field)
+          1. HERO SECTION (Parallax Background & Smoke Field)
       ========================================================================= */}
       <section
         ref={heroRef}
-        className="relative h-[100svh] min-h-[680px] flex items-center justify-center overflow-hidden snap-start"
+        className="relative min-h-[100svh] py-24 sm:py-28 flex items-center justify-center overflow-hidden md:snap-start"
       >
         {/* Parallax Background Lounge Image with Scroll-Linked Zoom */}
         <motion.div
@@ -66,10 +66,10 @@ const Home = () => {
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md mb-6 shadow-[0_0_20px_rgba(234,179,8,0.2)]"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md mb-5 shadow-[0_0_20px_rgba(234,179,8,0.2)]"
           >
             <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
-            <span className="text-xs uppercase tracking-[0.25em] font-semibold text-primary">
+            <span className="text-[11px] sm:text-xs uppercase tracking-[0.25em] font-semibold text-primary">
               Where Elements Collide
             </span>
             <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
@@ -80,7 +80,7 @@ const Home = () => {
             initial={{ opacity: 0, scale: 0.92, filter: "blur(8px)" }}
             animate={{ opacity: 1, scale: 1, filter: "blur(0px)" }}
             transition={{ duration: 1, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-            className="font-playfair text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tight mb-4"
+            className="font-playfair text-5xl sm:text-7xl md:text-8xl lg:text-9xl font-extrabold tracking-tight mb-3 sm:mb-4"
           >
             <span className="bg-gradient-to-b from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent drop-shadow-[0_4px_35px_rgba(234,179,8,0.35)]">
               FUME
@@ -91,7 +91,7 @@ const Home = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.3 }}
-            className="text-lg sm:text-2xl font-light tracking-[0.18em] uppercase text-amber-200/90 mb-6 drop-shadow-md"
+            className="text-base sm:text-2xl font-light tracking-[0.16em] uppercase text-amber-200/90 mb-4 sm:mb-6 drop-shadow-md"
           >
             Ethereal Lounge & Bar
           </motion.p>
@@ -100,7 +100,7 @@ const Home = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.45 }}
-            className="text-sm sm:text-base md:text-lg text-neutral-300/90 max-w-xl mx-auto mb-10 leading-relaxed font-light"
+            className="text-xs sm:text-base md:text-lg text-neutral-300/90 max-w-xl mx-auto mb-8 sm:mb-10 leading-relaxed font-light px-2"
           >
             Step into the mystique and grandeur of the otherworld. An alchemy of elevated mixology, artisanal culinary craft, and transcendent ambiance.
           </motion.p>
@@ -110,10 +110,10 @@ const Home = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center w-full max-w-md"
+            className="flex flex-col sm:flex-row gap-3.5 sm:gap-6 justify-center w-full max-w-xs sm:max-w-md"
           >
             <Link to="/guest-list" className="w-full sm:w-auto">
-              <ShimmerButton variant="gold" className="w-full sm:w-auto">
+              <ShimmerButton variant="gold" className="w-full sm:w-auto text-sm py-3 px-6">
                 Join Guest List
                 <ArrowUpRight className="w-4 h-4 ml-1" />
               </ShimmerButton>
@@ -121,7 +121,7 @@ const Home = () => {
 
             <ShimmerButton
               variant="glass"
-              className="w-full sm:w-auto"
+              className="w-full sm:w-auto text-sm py-3 px-6"
               onClick={() => setIsMenuDialogOpen(true)}
             >
               Explore Menus
@@ -141,7 +141,7 @@ const Home = () => {
 
         {/* Menu Selection Dialog */}
         <Dialog open={isMenuDialogOpen} onOpenChange={setIsMenuDialogOpen}>
-          <DialogContent className="sm:max-w-md bg-neutral-950/95 border-amber-500/20 backdrop-blur-2xl text-foreground">
+          <DialogContent className="w-[92vw] max-w-md max-h-[85vh] overflow-y-auto bg-neutral-950/95 border-amber-500/20 backdrop-blur-2xl text-foreground p-5 sm:p-6">
             <DialogHeader>
               <DialogTitle className="font-playfair text-2xl md:text-3xl bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
                 Choose Your Experience
@@ -192,29 +192,29 @@ const Home = () => {
       {/* =========================================================================
           2. CREATING A STORY (Scroll-Linked Scaling & Entrance)
       ========================================================================= */}
-      <section className="relative py-32 px-4 overflow-hidden bg-gradient-to-b from-neutral-950 via-neutral-900/60 to-neutral-950 snap-start">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[650px] h-[350px] bg-purple-600/10 blur-[140px] pointer-events-none rounded-full" />
+      <section className="relative py-16 sm:py-24 md:py-32 px-4 overflow-hidden bg-gradient-to-b from-neutral-950 via-neutral-900/60 to-neutral-950 md:snap-start">
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90vw] max-w-[650px] h-[350px] bg-purple-600/10 blur-[140px] pointer-events-none rounded-full" />
         <div className="container mx-auto max-w-4xl relative z-10">
-          <ScrollScale scaleFrom={0.88} scaleTo={1} opacityFrom={0.3} yOffset={70}>
-            <div className="text-center mb-16">
+          <ScrollScale scaleFrom={0.92} scaleTo={1} opacityFrom={0.3} yOffset={40}>
+            <div className="text-center mb-10 sm:mb-16">
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary mb-3 block">
                 The Legend
               </span>
-              <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
+              <h2 className="font-playfair text-3xl sm:text-5xl md:text-6xl font-bold mb-4 sm:mb-6 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
                 Creating A Story
               </h2>
-              <div className="w-24 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto" />
+              <div className="w-20 sm:w-24 h-0.5 bg-gradient-to-r from-transparent via-primary to-transparent mx-auto" />
             </div>
 
-            <div className="space-y-8 text-neutral-300 text-lg md:text-xl leading-relaxed text-center font-light">
+            <div className="space-y-6 sm:space-y-8 text-neutral-300 text-base sm:text-lg md:text-xl leading-relaxed text-center font-light px-1">
               <p>
                 Fume Lounge embodies the mystique and grandeur of the{" "}
                 <span className="text-amber-200 font-normal">"other world"</span>. The fusion of our realm
                 with the supernatural is set to elevate every sense — an experience curated only for the
                 extraordinary.
               </p>
-              <div className="py-4">
-                <span className="inline-block text-2xl sm:text-3xl text-primary font-playfair italic drop-shadow-md">
+              <div className="py-2 sm:py-4">
+                <span className="inline-block text-xl sm:text-3xl text-primary font-playfair italic drop-shadow-md">
                   “Whenever the earth and the otherworld meet, there is always an explosion.”
                 </span>
               </div>
@@ -231,28 +231,28 @@ const Home = () => {
       {/* =========================================================================
           3. MAKING YOU INDULGE (Scroll-Linked Scaling 3D Spotlight Cards)
       ========================================================================= */}
-      <section className="py-32 px-4 relative snap-start">
+      <section className="py-16 sm:py-24 md:py-32 px-4 relative md:snap-start overflow-hidden">
         <div className="container mx-auto max-w-6xl">
-          <ScrollScale scaleFrom={0.9} scaleTo={1} opacityFrom={0.4} yOffset={60}>
-            <div className="text-center mb-20">
+          <ScrollScale scaleFrom={0.94} scaleTo={1} opacityFrom={0.4} yOffset={40}>
+            <div className="text-center mb-12 sm:mb-20">
               <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary mb-3 block">
                 Curated Luxury
               </span>
-              <h2 className="font-playfair text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
+              <h2 className="font-playfair text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
                 Making You Indulge
               </h2>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-8">
-              <SpotlightCard className="h-full flex flex-col justify-between">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+              <SpotlightCard className="h-full flex flex-col justify-between p-6 sm:p-7">
                 <div>
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25">
-                      <Wine className="w-7 h-7 text-black" />
+                  <div className="flex items-center justify-between mb-6 sm:mb-8">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25">
+                      <Wine className="w-6 h-6 sm:w-7 sm:h-7 text-black" />
                     </div>
                     <span className="text-xs font-mono tracking-widest text-primary/70">01 / BEV</span>
                   </div>
-                  <h3 className="font-playfair text-2xl font-bold mb-3 text-neutral-100">
+                  <h3 className="font-playfair text-xl sm:text-2xl font-bold mb-3 text-neutral-100">
                     Premium Cocktails
                   </h3>
                   <p className="text-neutral-400 text-sm leading-relaxed mb-6 font-light">
@@ -268,15 +268,15 @@ const Home = () => {
                 </button>
               </SpotlightCard>
 
-              <SpotlightCard className="h-full flex flex-col justify-between">
+              <SpotlightCard className="h-full flex flex-col justify-between p-6 sm:p-7">
                 <div>
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center shadow-lg shadow-purple-500/25">
-                      <UtensilsCrossed className="w-7 h-7 text-white" />
+                  <div className="flex items-center justify-between mb-6 sm:mb-8">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-purple-500 to-purple-700 flex items-center justify-center shadow-lg shadow-purple-500/25">
+                      <UtensilsCrossed className="w-6 h-6 sm:w-7 sm:h-7 text-white" />
                     </div>
                     <span className="text-xs font-mono tracking-widest text-purple-400/80">02 / CUISINE</span>
                   </div>
-                  <h3 className="font-playfair text-2xl font-bold mb-3 text-neutral-100">
+                  <h3 className="font-playfair text-xl sm:text-2xl font-bold mb-3 text-neutral-100">
                     Artisanal Kitchen
                   </h3>
                   <p className="text-neutral-400 text-sm leading-relaxed mb-6 font-light">
@@ -291,15 +291,15 @@ const Home = () => {
                 </Link>
               </SpotlightCard>
 
-              <SpotlightCard className="h-full flex flex-col justify-between">
+              <SpotlightCard className="h-full flex flex-col justify-between p-6 sm:p-7">
                 <div>
-                  <div className="flex items-center justify-between mb-8">
-                    <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25">
-                      <Sparkles className="w-7 h-7 text-black" />
+                  <div className="flex items-center justify-between mb-6 sm:mb-8">
+                    <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center shadow-lg shadow-amber-500/25">
+                      <Sparkles className="w-6 h-6 sm:w-7 sm:h-7 text-black" />
                     </div>
                     <span className="text-xs font-mono tracking-widest text-primary/70">03 / VIBE</span>
                   </div>
-                  <h3 className="font-playfair text-2xl font-bold mb-3 text-neutral-100">
+                  <h3 className="font-playfair text-xl sm:text-2xl font-bold mb-3 text-neutral-100">
                     Unparalleled Ambiance
                   </h3>
                   <p className="text-neutral-400 text-sm leading-relaxed mb-6 font-light">
@@ -322,22 +322,22 @@ const Home = () => {
       {/* =========================================================================
           4. INSIDE UNPARALLELED AMBIANCE (Scroll-Linked Scaling & Parallax Cards)
       ========================================================================= */}
-      <section className="py-32 px-4 bg-gradient-to-b from-neutral-950 via-neutral-900/40 to-neutral-950 relative overflow-hidden snap-start">
+      <section className="py-16 sm:py-24 md:py-32 px-4 bg-gradient-to-b from-neutral-950 via-neutral-900/40 to-neutral-950 relative overflow-hidden md:snap-start">
         <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-primary/20 to-transparent" />
         <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-20">
+          <div className="text-center mb-12 sm:mb-20">
             <span className="text-xs font-semibold uppercase tracking-[0.3em] text-primary mb-3 block">
               Visual Atmosphere
             </span>
-            <h2 className="font-playfair text-4xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
+            <h2 className="font-playfair text-3xl sm:text-5xl md:text-6xl font-bold bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
               Inside Unparalleled Ambiance
             </h2>
-            <p className="text-neutral-400 text-sm sm:text-base mt-4 max-w-xl mx-auto font-light">
-              Scroll down to feel the cards expand into focus — curated lighting, artisanal beverages, and elevated cuisine.
+            <p className="text-neutral-400 text-xs sm:text-base mt-3 sm:mt-4 max-w-xl mx-auto font-light px-2">
+              Curated lighting, artisanal beverages, and elevated cuisine in an ethereal lounge.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 lg:gap-12">
             {/* Cocktail Showcase Card with Scroll-Linked Scale & Parallax Zoom */}
             <ParallaxShowcaseCard
               imageSrc={cocktailsImage}
@@ -370,7 +370,7 @@ const Home = () => {
       {/* =========================================================================
           5. CTA VIP INVITATION (Scroll-Linked Full Screen Finale)
       ========================================================================= */}
-      <section className="relative py-36 px-4 overflow-hidden bg-neutral-950 snap-start">
+      <section className="relative py-20 sm:py-28 md:py-36 px-4 overflow-hidden bg-neutral-950 md:snap-start">
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(234,179,8,0.18)_0%,transparent_70%)] pointer-events-none" />
         <div className="container mx-auto text-center max-w-3xl relative z-10">
           <ScrollScale scaleFrom={0.84} scaleTo={1} opacityFrom={0.3} yOffset={50}>
