@@ -1,17 +1,19 @@
 import { useState } from "react";
+import { motion } from "framer-motion";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
-import { Card } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Phone } from "lucide-react";
+import { Phone, Sparkles, Calendar, Users, Mail, User, MessageSquare, ArrowUpRight, ShieldAlert, CheckCircle2 } from "lucide-react";
 import { PublicTheme } from "@/components/ThemeSurface";
+import SpotlightCard from "@/components/ui/SpotlightCard";
+import EtherealSmokeCanvas from "@/components/ui/EtherealSmokeCanvas";
+import ShimmerButton from "@/components/ui/ShimmerButton";
+import ScrollScale from "@/components/ui/ScrollScale";
 
 const GuestList = () => {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -23,26 +25,79 @@ const GuestList = () => {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    
-    // Validate group size
-    const size = parseInt(formData.groupSize);
-    if (size < 3) {
+
+    // 1. Sanitize & Validate Full Name
+    const sanitizedName = formData.name.trim().slice(0, 70);
+    if (sanitizedName.length < 2) {
+      toast({ title: "Invalid Name", description: "Please enter your full name (at least 2 characters).", variant: "destructive" });
+      return;
+    }
+
+    // 2. Validate Email
+    const emailRegex = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
+    const sanitizedEmail = formData.email.trim().slice(0, 100);
+    if (!emailRegex.test(sanitizedEmail)) {
+      toast({ title: "Invalid Email", description: "Please enter a valid email address.", variant: "destructive" });
+      return;
+    }
+
+    // 3. Validate Phone Number
+    const sanitizedPhone = formData.phone.trim().slice(0, 25);
+    const phoneRegex = /^[+]?[(]?[0-9]{1,4}[)]?[-\s./0-9]{6,20}$/;
+    if (!phoneRegex.test(sanitizedPhone)) {
+      toast({ title: "Invalid Phone", description: "Please enter a valid contact phone number.", variant: "destructive" });
+      return;
+    }
+
+    // 4. Validate Group Size (Min 3, Max 50)
+    const size = parseInt(formData.groupSize, 10);
+    if (isNaN(size) || size < 3 || size > 50) {
       toast({
-        title: "Minimum Group Size",
-        description: "We don't accept reservations of less than 3-4 person groups. Only walk-ins for smaller groups.",
+        title: "Group Size Requirement",
+        description: "Reservations are available for groups of 3 to 50 guests. Smaller groups are welcome on a walk-in basis.",
         variant: "destructive",
       });
       return;
     }
 
+    // 5. Validate Date (Cannot be past date)
+    if (!formData.date) {
+      toast({ title: "Date Required", description: "Please select your preferred reservation date.", variant: "destructive" });
+      return;
+    }
+    const selectedDate = new Date(formData.date + "T23:59:59");
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    if (selectedDate < today) {
+      toast({ title: "Invalid Date", description: "Reservation date cannot be in the past.", variant: "destructive" });
+      return;
+    }
+
+    // 6. Sanitize Special Requests
+    const sanitizedRequests = formData.specialRequests.trim().slice(0, 500);
+
+    setIsSubmitting(true);
+
     // Send via Web3Forms
     try {
       const formElement = e.currentTarget;
       const submission = new FormData(formElement);
-      submission.append("access_key", "ce7ce988-e4e8-445e-a4ff-724c59eab314");
-      submission.append("subject", `Reservation Request from ${formData.name}`);
-      submission.append("from_name", formData.name);
-      submission.append("from_email", formData.email);
+      const accessKey = (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY;
+      if (!accessKey) {
+        toast({
+          title: "Configuration Error",
+          description: "Missing access key. Please set VITE_WEB3FORMS_ACCESS_KEY in .env.",
+          variant: "destructive",
+        });
+        setIsSubmitting(false);
+        return;
+      }
+      submission.set("access_key", accessKey);
+      submission.set("subject", `VIP Reservation Request: ${sanitizedName} (${size} Guests)`);
+      submission.set("from_name", sanitizedName);
+      submission.set("from_email", sanitizedEmail);
+      submission.set("phone", sanitizedPhone);
+      submission.set("specialRequests", sanitizedRequests);
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -52,8 +107,8 @@ const GuestList = () => {
 
       if (data.success) {
         toast({
-          title: "Reservation Sent!",
-          description: "We'll contact you soon to confirm your reservation.",
+          title: "Reservation Request Sent!",
+          description: "Our concierge team will contact you shortly to confirm your table.",
         });
         // Reset form
         setFormData({
@@ -68,171 +123,336 @@ const GuestList = () => {
       } else {
         toast({
           title: "Submission Failed",
-          description: "Please try again or contact us directly.",
+          description: "Please try again or connect with us directly via phone.",
           variant: "destructive",
         });
       }
     } catch {
       toast({
         title: "Network Error",
-        description: "Unable to send your request. Please try again.",
+        description: "Unable to send your request. Please check your connection and try again.",
         variant: "destructive",
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setFormData(prev => ({
+    setFormData((prev) => ({
       ...prev,
-      [e.target.name]: e.target.value
+      [e.target.name]: e.target.value,
     }));
   };
 
   return (
-    <PublicTheme className="min-h-screen">
+    <PublicTheme className="min-h-screen bg-neutral-950 text-foreground selection:bg-primary/30 selection:text-primary relative overflow-hidden">
       <Navigation />
-      
-      <main className="pt-32 pb-24 px-4">
+
+      {/* Background Floating Ember & Smoke Atmosphere */}
+      <EtherealSmokeCanvas className="opacity-60" />
+
+      {/* Subtle Ambient Radial Backlight */}
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-amber-500/10 blur-[150px] pointer-events-none rounded-full" />
+      <div className="absolute top-2/3 right-1/4 w-[500px] h-[300px] bg-purple-600/10 blur-[140px] pointer-events-none rounded-full" />
+
+      <main className="pt-32 md:pt-40 pb-28 px-4 sm:px-6 relative z-10">
         <div className="container mx-auto max-w-3xl">
-          <div className="text-center mb-12 animate-fade-in">
-            <h1 className="font-playfair text-5xl md:text-6xl font-bold mb-6 bg-gradient-gold bg-clip-text text-transparent">
+          {/* =================================================================
+              PAGE HEADER with Animated Glow Badges
+          ================================================================= */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8 }}
+            className="text-center mb-14"
+          >
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-primary/30 bg-primary/10 backdrop-blur-md mb-5 shadow-[0_0_20px_rgba(234,179,8,0.2)]">
+              <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
+              <span className="text-xs uppercase tracking-[0.25em] font-semibold text-primary">
+                VIP Concierge Service
+              </span>
+              <Sparkles className="w-3.5 h-3.5 text-primary animate-pulse" />
+            </div>
+
+            <h1 className="font-playfair text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight bg-gradient-to-r from-amber-100 via-amber-300 to-amber-600 bg-clip-text text-transparent mb-5 drop-shadow-[0_4px_30px_rgba(234,179,8,0.25)]">
               Guest List
             </h1>
-            <p className="text-lg text-muted-foreground">
-              Request your reservation for an extraordinary experience
+
+            <p className="text-base sm:text-lg text-neutral-300 max-w-xl mx-auto font-light leading-relaxed">
+              Request priority table seating for an extraordinary night of elevated mixology and supernatural ambience.
             </p>
-          </div>
+          </motion.div>
 
-          <Card className="bg-card border-border p-8 md:p-12 mb-8">
-            <form onSubmit={handleSubmit} className="space-y-6">
-              <div className="grid md:grid-cols-2 gap-6">
+          {/* =================================================================
+              RESERVATION FORM (Wrapped in Interactive SpotlightCard)
+          ================================================================= */}
+          <ScrollScale scaleFrom={0.9} scaleTo={1} opacityFrom={0.4} yOffset={40}>
+            <SpotlightCard
+              className="p-8 sm:p-12 mb-10 border-white/10 shadow-2xl relative"
+              spotlightColor="rgba(234, 179, 8, 0.16)"
+            >
+              <div className="flex items-center justify-between border-b border-white/10 pb-6 mb-8">
                 <div>
-                  <Label htmlFor="name">Full Name *</Label>
-                  <Input
-                    id="name"
-                    name="name"
-                    required
-                    value={formData.name}
-                    onChange={handleChange}
-                    className="bg-background border-border"
-                  />
+                  <h2 className="font-playfair text-2xl sm:text-3xl font-bold text-neutral-100 flex items-center gap-2">
+                    Table Reservation
+                  </h2>
+                  <p className="text-xs sm:text-sm text-neutral-400 mt-1 font-light">
+                    Groups of 3 or more guests • Bottle service & hookah available
+                  </p>
                 </div>
-
-                <div>
-                  <Label htmlFor="email">Email *</Label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={handleChange}
-                    className="bg-background border-border"
-                  />
+                <div className="hidden sm:flex w-12 h-12 rounded-2xl bg-amber-400/10 border border-amber-400/30 items-center justify-center text-primary shadow-[0_0_15px_rgba(234,179,8,0.2)]">
+                  <Calendar className="w-5 h-5" />
                 </div>
               </div>
 
-              <div className="grid md:grid-cols-2 gap-6">
-                <div>
-                  <Label htmlFor="phone">Phone Number *</Label>
-                  <Input
-                    id="phone"
-                    name="phone"
-                    type="tel"
-                    required
-                    value={formData.phone}
-                    onChange={handleChange}
-                    className="bg-background border-border"
-                  />
-                </div>
-
-                <div>
-                  <Label htmlFor="groupSize">Group Size *</Label>
-                  <Input
-                    id="groupSize"
-                    name="groupSize"
-                    type="number"
-                    min="3"
-                    required
-                    value={formData.groupSize}
-                    onChange={handleChange}
-                    className="bg-background border-border"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <Label htmlFor="date">Preferred Date *</Label>
-                <Input
-                  id="date"
-                  name="date"
-                  type="date"
-                  required
-                  value={formData.date}
-                  onChange={handleChange}
-                  className="bg-background border-border"
+              <form onSubmit={handleSubmit} className="space-y-6">
+                {/* Anti-spam honeypot (hidden from real users, traps automated bots) */}
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  className="hidden"
+                  style={{ display: "none" }}
+                  tabIndex={-1}
+                  autoComplete="off"
                 />
+                <div className="grid md:grid-cols-2 gap-6">
+                  {/* Full Name */}
+                  <div className="space-y-2">
+                    <Label htmlFor="name" className="text-xs uppercase tracking-wider text-neutral-300 flex items-center gap-1.5 font-medium">
+                      <User className="w-3.5 h-3.5 text-primary" /> Full Name *
+                    </Label>
+                    <input
+                      id="name"
+                      name="name"
+                      required
+                      value={formData.name}
+                      onChange={handleChange}
+                      placeholder="e.g. Alexander Sterling"
+                      className="w-full px-4 py-3 rounded-xl bg-neutral-900/90 border border-white/10 text-neutral-100 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/60 transition-all shadow-inner"
+                    />
+                  </div>
+
+                  {/* Email */}
+                  <div className="space-y-2">
+                    <Label htmlFor="email" className="text-xs uppercase tracking-wider text-neutral-300 flex items-center gap-1.5 font-medium">
+                      <Mail className="w-3.5 h-3.5 text-primary" /> Email Address *
+                    </Label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      required
+                      value={formData.email}
+                      onChange={handleChange}
+                      placeholder="alexander@domain.com"
+                      className="w-full px-4 py-3 rounded-xl bg-neutral-900/90 border border-white/10 text-neutral-100 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/60 transition-all shadow-inner"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid md:grid-cols-2 gap-6">
+                  {/* Phone */}
+                  <div className="space-y-2">
+                    <Label htmlFor="phone" className="text-xs uppercase tracking-wider text-neutral-300 flex items-center gap-1.5 font-medium">
+                      <Phone className="w-3.5 h-3.5 text-primary" /> Phone Number *
+                    </Label>
+                    <input
+                      id="phone"
+                      name="phone"
+                      type="tel"
+                      required
+                      value={formData.phone}
+                      onChange={handleChange}
+                      placeholder="+1 (905) 000-0000"
+                      className="w-full px-4 py-3 rounded-xl bg-neutral-900/90 border border-white/10 text-neutral-100 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/60 transition-all shadow-inner"
+                    />
+                  </div>
+
+                  {/* Group Size */}
+                  <div className="space-y-2">
+                    <div className="flex justify-between items-center">
+                      <Label htmlFor="groupSize" className="text-xs uppercase tracking-wider text-neutral-300 flex items-center gap-1.5 font-medium">
+                        <Users className="w-3.5 h-3.5 text-primary" /> Group Size *
+                      </Label>
+                      <span className="text-[11px] text-amber-300/80 font-mono">Min 3 Guests</span>
+                    </div>
+                    <input
+                      id="groupSize"
+                      name="groupSize"
+                      type="number"
+                      min="3"
+                      max="30"
+                      required
+                      value={formData.groupSize}
+                      onChange={handleChange}
+                      placeholder="3 or more"
+                      className="w-full px-4 py-3 rounded-xl bg-neutral-900/90 border border-white/10 text-neutral-100 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/60 transition-all shadow-inner"
+                    />
+                  </div>
+                </div>
+
+                {/* Preferred Date */}
+                <div className="space-y-2">
+                  <Label htmlFor="date" className="text-xs uppercase tracking-wider text-neutral-300 flex items-center gap-1.5 font-medium">
+                    <Calendar className="w-3.5 h-3.5 text-primary" /> Preferred Date *
+                  </Label>
+                  <input
+                    id="date"
+                    name="date"
+                    type="date"
+                    required
+                    value={formData.date}
+                    onChange={handleChange}
+                    className="w-full px-4 py-3 rounded-xl bg-neutral-900/90 border border-white/10 text-neutral-100 text-sm focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/60 transition-all shadow-inner"
+                  />
+                </div>
+
+                {/* Special Requests */}
+                <div className="space-y-2">
+                  <Label htmlFor="specialRequests" className="text-xs uppercase tracking-wider text-neutral-300 flex items-center gap-1.5 font-medium">
+                    <MessageSquare className="w-3.5 h-3.5 text-primary" /> Special Requests & Occasions
+                  </Label>
+                  <textarea
+                    id="specialRequests"
+                    name="specialRequests"
+                    rows={3}
+                    value={formData.specialRequests}
+                    onChange={handleChange}
+                    placeholder="Birthday celebration, specific bottle requests, booth preferences..."
+                    className="w-full px-4 py-3 rounded-xl bg-neutral-900/90 border border-white/10 text-neutral-100 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/60 transition-all shadow-inner resize-none"
+                  />
+                </div>
+
+                {/* Submit Action Button with UIverse Shimmer Animation */}
+                <div className="pt-4">
+                  <ShimmerButton
+                    variant="gold"
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-4 text-base tracking-wider uppercase font-bold"
+                  >
+                    {isSubmitting ? (
+                      <span className="flex items-center gap-2">
+                        <span className="w-4 h-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                        Submitting Request...
+                      </span>
+                    ) : (
+                      <span className="flex items-center justify-center gap-2">
+                        Request Reservation
+                        <ArrowUpRight className="w-5 h-5" />
+                      </span>
+                    )}
+                  </ShimmerButton>
+                </div>
+              </form>
+            </SpotlightCard>
+          </ScrollScale>
+
+          {/* =================================================================
+              ALTERNATIVE CONTACT CARD (SpotlightCard + WhatsApp)
+          ================================================================= */}
+          <ScrollScale scaleFrom={0.92} scaleTo={1} opacityFrom={0.4} yOffset={30}>
+            <SpotlightCard
+              className="p-6 sm:p-8 mb-10 border-white/10 shadow-xl"
+              spotlightColor="rgba(168, 85, 247, 0.16)"
+            >
+              <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6">
+                <div>
+                  <h3 className="font-playfair text-xl sm:text-2xl font-bold text-neutral-100 flex items-center gap-2.5">
+                    <Phone className="w-5 h-5 text-primary" />
+                    Immediate Inquiries & Concierge
+                  </h3>
+                  <p className="text-xs sm:text-sm text-neutral-400 mt-1 font-light max-w-md">
+                    Need a same-day table or direct VIP assistance? Reach our lounge hosts via phone or WhatsApp.
+                  </p>
+                </div>
+                <div className="flex items-center gap-3 w-full sm:w-auto">
+                  <a
+                    href="tel:+19057813796"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/10 bg-neutral-900 hover:bg-neutral-800 text-xs sm:text-sm font-semibold text-neutral-200 transition-colors"
+                  >
+                    <Phone className="w-4 h-4 text-primary" />
+                    <span>Call Host</span>
+                  </a>
+                  <a
+                    href="https://wa.me/19057813796"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 sm:flex-initial"
+                  >
+                    <ShimmerButton variant="glass" className="w-full text-xs sm:text-sm py-3 px-5">
+                      <span>WhatsApp Us</span>
+                      <ArrowUpRight className="w-4 h-4 text-emerald-400" />
+                    </ShimmerButton>
+                  </a>
+                </div>
               </div>
+            </SpotlightCard>
+          </ScrollScale>
 
-              <div>
-                <Label htmlFor="specialRequests">Special Requests</Label>
-                <Textarea
-                  id="specialRequests"
-                  name="specialRequests"
-                  value={formData.specialRequests}
-                  onChange={handleChange}
-                  className="bg-background border-border min-h-[100px]"
-                  placeholder="Any special occasions or requirements..."
-                />
+          {/* =================================================================
+              IMPORTANT INFORMATION (Guidelines Card with Luxury Accents)
+          ================================================================= */}
+          <ScrollScale scaleFrom={0.94} scaleTo={1} opacityFrom={0.4} yOffset={30}>
+            <SpotlightCard className="p-8 border-white/10 shadow-xl">
+              <h3 className="font-playfair text-2xl font-bold text-center text-neutral-100 mb-8 bg-gradient-to-r from-amber-200 via-amber-400 to-amber-600 bg-clip-text text-transparent">
+                VIP Reservation Guidelines
+              </h3>
+              <div className="grid sm:grid-cols-2 gap-5 text-sm text-neutral-300 font-light">
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-neutral-900/40 border border-white/5">
+                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-semibold text-neutral-100 text-xs uppercase tracking-wider mb-1">
+                      Minimum Party Size
+                    </h4>
+                    <p className="text-xs text-neutral-400 leading-relaxed">
+                      We reserve booths for parties of 3-4+ guests. Smaller groups are welcomed as walk-ins.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-neutral-900/40 border border-white/5">
+                  <CheckCircle2 className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-semibold text-neutral-100 text-xs uppercase tracking-wider mb-1">
+                      Priority Access
+                    </h4>
+                    <p className="text-xs text-neutral-400 leading-relaxed">
+                      Guest list grants priority queue and VIP host greeting upon arrival.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-neutral-900/40 border border-white/5">
+                  <ShieldAlert className="w-5 h-5 text-amber-400 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-semibold text-neutral-100 text-xs uppercase tracking-wider mb-1">
+                      House Admission
+                    </h4>
+                    <p className="text-xs text-neutral-400 leading-relaxed">
+                      Management reserves all rights to admission. Intoxicated behavior is strictly prohibited.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3 p-3 rounded-xl bg-neutral-900/40 border border-white/5">
+                  <Sparkles className="w-5 h-5 text-purple-400 flex-shrink-0 mt-0.5" />
+                  <div>
+                    <h4 className="font-semibold text-neutral-100 text-xs uppercase tracking-wider mb-1">
+                      Golden Rule
+                    </h4>
+                    <p className="text-xs text-neutral-400 leading-relaxed">
+                      Dress to impress. Stylish, elegant nightlife attire is required for entry.
+                    </p>
+                  </div>
+                </div>
               </div>
+            </SpotlightCard>
+          </ScrollScale>
 
-              <Button 
-                type="submit" 
-                size="lg" 
-                className="w-full bg-gradient-gold text-primary-foreground hover:opacity-90 transition-opacity"
-              >
-                Request Reservation
-              </Button>
-            </form>
-          </Card>
-
-          <Card className="bg-muted/30 border-border p-6 mb-8">
-            <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
-              <Phone className="w-5 h-5 text-primary" />
-              Alternative Contact Methods
-            </h3>
-            <p className="text-muted-foreground mb-2">
-              You can also reach us via WhatsApp or fill out our online form.
-            </p>
-            <Button variant="outline" className="mt-2">
-              WhatsApp Us
-            </Button>
-          </Card>
-
-          <Card className="bg-card border-border p-8">
-            <h3 className="font-semibold text-xl mb-4 text-center">Important Information</h3>
-            <ul className="space-y-3 text-muted-foreground">
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>We don't accept reservations of less than 3-4 person groups. Only walk-ins for smaller parties.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>Guest List does not mean free entry. It grants you VIP treatment and priority access, but there may still be an entry fee.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span>Management reserves all rights to admission. Entry may be denied if guests are found intoxicated or misbehaving.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <span className="text-primary mt-1">•</span>
-                <span className="font-semibold text-foreground">Golden Rule: Dress to Impress!</span>
-              </li>
-            </ul>
-          </Card>
-
-          <div className="text-center mt-8">
-            <p className="text-2xl font-playfair text-primary">#FeelTheFume</p>
+          <div className="text-center mt-12">
+            <p className="text-2xl font-playfair text-primary font-bold tracking-wider">#FeelTheFume</p>
           </div>
         </div>
       </main>

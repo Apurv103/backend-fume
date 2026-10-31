@@ -12,12 +12,9 @@ const Navigation = () => {
   const navLinks = [
     { path: "/", label: "Home" },
     { path: "/about", label: "Fume" },
+    { path: "/menu", label: "Menu" },
     { path: "/guest-list", label: "Guest List" },
     { path: "/door-policy", label: "Door Policy" },
-    { path: "/drinks-menu", label: "Drinks" },
-    { path: "/food-menu", label: "Food" },
-    { path: "/shisha-menu", label: "Shisha" },
-    { path: "/login", label: "Login" },
   ];
 
   const isActive = (path: string) => location.pathname === path;

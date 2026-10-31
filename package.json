@@ -1,0 +1,8 @@
+{
+  "name": "fumebar-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix fume-ethereal-lounge run dev",
+    "build": "npm --prefix fume-ethereal-lounge run build"
+  }
+}

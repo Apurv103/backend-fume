@@ -24,17 +24,14 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-foreground mb-4">Quick Links</h4>
             <div className="flex flex-col gap-2">
+              <Link to="/menu" className="text-muted-foreground hover:text-primary text-sm transition-colors">
+                Lounge Menu (All)
+              </Link>
               <Link to="/guest-list" className="text-muted-foreground hover:text-primary text-sm transition-colors">
                 Guest List
               </Link>
               <Link to="/door-policy" className="text-muted-foreground hover:text-primary text-sm transition-colors">
                 Door Policy
-              </Link>
-              <Link to="/drinks-menu" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                Drinks Menu
-              </Link>
-              <Link to="/shisha-menu" className="text-muted-foreground hover:text-primary text-sm transition-colors">
-                Shisha Menu
               </Link>
             </div>
           </div>
