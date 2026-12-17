@@ -1,4 +1,4 @@
-import { Facebook, Instagram, MapPin, Phone } from "lucide-react";
+import { Facebook, Instagram, Mail, MapPin, Phone } from "lucide-react";
 import { Link } from "react-router-dom";
 import logo from "@/assets/abc.webp";
 
@@ -40,21 +40,25 @@ const Footer = () => {
           <div>
             <h4 className="font-semibold text-neutral-100 mb-3 sm:mb-4 text-sm uppercase tracking-wider">Connect</h4>
             <div className="flex flex-col gap-2.5">
-              <a href="https://www.facebook.com/fumelounge" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
+              <a href="https://www.facebook.com/fumelounge/" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
                 <Facebook className="w-4 h-4 text-primary" />
                 <span>Facebook</span>
               </a>
-              <a href="https://www.instagram.com/fumelounge?igsh=MW55ZWo2cnVndzJxaA==" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
+              <a href="https://www.instagram.com/fumelounge" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
                 <Instagram className="w-4 h-4 text-primary" />
                 <span>Instagram</span>
+              </a>
+              <a href="mailto:fumebarr@gmail.com" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
+                <Mail className="w-4 h-4 text-primary" />
+                <span>fumebarr@gmail.com</span>
               </a>
               <a href="https://maps.app.goo.gl/R7RLXvE5tf1yEiyDA" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
                 <MapPin className="w-4 h-4 text-primary" />
                 <span>Directions</span>
               </a>
-              <a href="tel:+19057813796" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
+              <a href="tel:+14372653863" className="flex items-center gap-2.5 text-neutral-400 hover:text-primary text-sm transition-colors py-1">
                 <Phone className="w-4 h-4 text-primary" />
-                <span>+1 905 781 3796</span>
+                <span>(437) 265-3863</span>
               </a>
             </div>
           </div>

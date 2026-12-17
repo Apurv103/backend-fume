@@ -82,7 +82,7 @@ const GuestList = () => {
     try {
       const formElement = e.currentTarget;
       const submission = new FormData(formElement);
-      const accessKey = (import.meta as any).env?.VITE_WEB3FORMS_ACCESS_KEY;
+      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
       if (!accessKey) {
         toast({
           title: "Configuration Error",
@@ -93,11 +93,25 @@ const GuestList = () => {
         return;
       }
       submission.set("access_key", accessKey);
+      submission.set("name", sanitizedName);
+      submission.set("email", sanitizedEmail);
+      submission.set(
+        "message",
+        [
+          "Fume Bar & Lounge — Guest List Request",
+          `Name: ${sanitizedName}`,
+          `Phone: ${sanitizedPhone}`,
+          `Email: ${sanitizedEmail}`,
+          `Date: ${formData.date}`,
+          `Group size: ${size}`,
+          sanitizedRequests ? `Special requests: ${sanitizedRequests}` : "",
+        ]
+          .filter(Boolean)
+          .join("\n")
+      );
       submission.set("subject", `VIP Reservation Request: ${sanitizedName} (${size} Guests)`);
-      submission.set("from_name", sanitizedName);
-      submission.set("from_email", sanitizedEmail);
       submission.set("phone", sanitizedPhone);
-      submission.set("specialRequests", sanitizedRequests);
+      if (sanitizedRequests) submission.set("specialRequests", sanitizedRequests);
 
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
@@ -107,8 +121,8 @@ const GuestList = () => {
 
       if (data.success) {
         toast({
-          title: "Reservation Request Sent!",
-          description: "Our concierge team will contact you shortly to confirm your table.",
+          title: "Reservation Requested",
+          description: "You'll receive a call from the restaurant for confirmation.",
         });
         // Reset form
         setFormData({
@@ -264,7 +278,7 @@ const GuestList = () => {
                       required
                       value={formData.phone}
                       onChange={handleChange}
-                      placeholder="+1 (905) 000-0000"
+                      placeholder="(437) 000-0000"
                       className="w-full px-4 py-3 rounded-xl bg-neutral-900/90 border border-white/10 text-neutral-100 text-sm placeholder:text-neutral-500 focus:outline-none focus:border-amber-400/60 focus:ring-1 focus:ring-amber-400/60 transition-all shadow-inner"
                     />
                   </div>
@@ -369,14 +383,14 @@ const GuestList = () => {
                 </div>
                 <div className="flex items-center gap-3 w-full sm:w-auto">
                   <a
-                    href="tel:+19057813796"
+                    href="tel:+14372653863"
                     className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-white/10 bg-neutral-900 hover:bg-neutral-800 text-xs sm:text-sm font-semibold text-neutral-200 transition-colors"
                   >
                     <Phone className="w-4 h-4 text-primary" />
                     <span>Call Host</span>
                   </a>
                   <a
-                    href="https://wa.me/19057813796"
+                    href="https://wa.me/14372653863"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex-1 sm:flex-initial"
