@@ -82,11 +82,11 @@ const GuestList = () => {
     try {
       const formElement = e.currentTarget;
       const submission = new FormData(formElement);
-      const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+      const accessKey = import.meta.env.WEB3FORMS_ACCESS_KEY;
       if (!accessKey) {
         toast({
           title: "Configuration Error",
-          description: "Missing access key. Please set VITE_WEB3FORMS_ACCESS_KEY in .env.",
+          description: "Missing access key. Please set WEB3FORMS_ACCESS_KEY in .env.",
           variant: "destructive",
         });
         setIsSubmitting(false);

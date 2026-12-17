@@ -15,6 +15,8 @@
   --serif: "Cormorant Garamond", Georgia, serif;
   --sans: "Manrope", system-ui, sans-serif;
   --head-h: 76px;
+  --page-max: 1560px;
+  --page-pad-x: clamp(16px, 2.6vw, 32px);
 }
 
 * {
@@ -75,9 +77,9 @@ button {
 }
 
 .wrap {
-  max-width: 1320px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: 0 clamp(20px, 4.5vw, 56px);
+  padding: 0 var(--page-pad-x);
 }
 
 .eyebrow {
@@ -382,9 +384,9 @@ nav.main a:hover {
 .hero-copy {
   position: relative;
   z-index: 5;
-  max-width: 1320px;
+  max-width: var(--page-max);
   margin: 0 auto;
-  padding: calc(var(--head-h) + 4vh) clamp(20px, 4.5vw, 56px) 8vh;
+  padding: calc(var(--head-h) + 4vh) var(--page-pad-x) 8vh;
   pointer-events: none;
 }
 

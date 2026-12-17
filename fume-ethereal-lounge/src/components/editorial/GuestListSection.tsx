@@ -134,7 +134,7 @@ export const GuestListSection = () => {
     setSubmitError("");
     setSubmitOk(false);
 
-    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
+    const accessKey = import.meta.env.WEB3FORMS_ACCESS_KEY;
     if (!accessKey || accessKey === "your_web3forms_access_key_here") {
       setSubmitError("Form is not configured. Please call or WhatsApp us instead.");
       return;
